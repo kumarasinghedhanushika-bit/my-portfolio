@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import Reveal from "./Reveal.jsx";
 
 const stats = [
-  { value: "2", label: "Projects Built" },
-  { value: "2+", label: "Years Learning" },
-  { value: "5+", label: "Happy Collaborators" },
+  { value: "2", label: "Full-Stack Projects" },
+  { value: "2+", label: "Years Learning IT" },
+  { value: "3", label: "Courses in 2026" },
 ];
 
 function About() {
@@ -27,31 +27,32 @@ function About() {
               className="relative w-full max-w-sm mx-auto md:mx-0"
             >
               <div className="aspect-[4/5] rounded-[2rem] glass flex items-center justify-center overflow-hidden">
-                <img
-                  src="/preview.png"
-                  alt="Krishani Kumarasinghe"
-                  className="w-full h-full object-cover"
-                />
+              <img
+              src="/about.png"
+              alt="Krishani Kumarasinghe"
+              className="w-full h-full object-cover"
+            />
               </div>
-
               <div className="absolute -bottom-5 -right-5 h-24 w-24 rounded-full bg-gradient-to-br from-pink to-gold opacity-90 blur-sm" />
             </motion.div>
           </Reveal>
 
           <Reveal delay={0.2}>
             <p className="text-muted leading-relaxed text-lg">
-              I'm Krishani — a developer who loves turning ideas into
-              interactive, good-looking products. I'm currently pursuing my
-              Higher National Diploma in Information Technology (HNDIT) at{" "}
-              <span className="text-text font-medium">SLIATE</span>, where
-              I've been building everything from small UI experiments to
-              full-stack applications.
+              I'm Krishani — a motivated HNDIT student at{" "}
+              <span className="text-text font-medium">SLIATE, Gampaha</span>{" "}
+              with practical knowledge of software development and information
+              technology. I work with Java, React.js, Spring Boot, MongoDB and
+              the MERN stack, and I've built academic and personal projects
+              using REST APIs, authentication and database management.
             </p>
             <p className="mt-4 text-muted leading-relaxed text-lg">
-              I enjoy the whole process — sketching a layout, animating a
-              button until it feels just right, and wiring up the backend
-              that makes it all work. This portfolio is a playground for
-              that: built with React, Tailwind CSS and Framer Motion.
+              I'm a quick learner with good problem-solving, teamwork and
+              communication skills. I'm currently looking for an IT internship
+              where I can apply my technical knowledge, gain real-world
+              industry experience and keep growing as an IT professional.
+              This portfolio is built with React, Tailwind CSS and Framer
+              Motion.
             </p>
 
             <div className="mt-10 grid grid-cols-3 gap-4">

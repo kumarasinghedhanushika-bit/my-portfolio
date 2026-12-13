@@ -1,7 +1,25 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiMail, FiMapPin, FiPhone, FiSend } from "react-icons/fi";
+import { FiMail, FiMapPin, FiPhone, FiSend, FiLinkedin, FiGithub } from "react-icons/fi";
 import Reveal from "./Reveal.jsx";
+
+const EMAIL = "kumarasinghedhanushika@gmail.com";
+
+const contactInfo = [
+  { icon: FiMail, text: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: FiPhone, text: "+94 74 289 2064", href: "tel:+94742892064" },
+  { icon: FiMapPin, text: "Waskaduwa, Kalutara, Sri Lanka" },
+  {
+    icon: FiLinkedin,
+    text: "linkedin.com/in/dhanushika-kumarasinghe",
+    href: "https://linkedin.com/in/dhanushika-kumarasinghe",
+  },
+  {
+    icon: FiGithub,
+    text: "github.com/kumarasinghedhanushika-bit",
+    href: "https://github.com/kumarasinghedhanushika-bit",
+  },
+];
 
 function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -9,10 +27,13 @@ function Contact() {
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  // Opens the visitor's mail app with the message filled in.
+  // For direct delivery without a mail app, connect Formspree or EmailJS later.
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Demo only — connect this to a backend or a service like
-    // Formspree / EmailJS to actually deliver messages.
+    const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`);
+    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setSent(true);
     setForm({ name: "", email: "", message: "" });
     setTimeout(() => setSent(false), 4000);
@@ -32,19 +53,34 @@ function Contact() {
         <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-14">
           <Reveal delay={0.1} className="space-y-6">
             <p className="text-muted leading-relaxed text-lg">
-              Got an idea, an opportunity, or just want to chat about
-              design and code? I'd love to hear from you.
+              I'm looking for an IT internship opportunity. Got an idea, an
+              opportunity, or just want to chat about code? I'd love to hear
+              from you.
             </p>
-            {[
-              { icon: FiMail, text: "krishanikumarasinghe@gmail.com" },
-              { icon: FiPhone, text: "+94 742892064" },
-              { icon: FiMapPin, text: "Sri Lanka,western province" },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 text-sm glass rounded-2xl px-4 py-3">
-                <Icon className="text-pink shrink-0" />
-                <span>{text}</span>
-              </div>
-            ))}
+            {contactInfo.map(({ icon: Icon, text, href }) => {
+              const content = (
+                <>
+                  <Icon className="text-pink shrink-0" />
+                  <span className="break-all">{text}</span>
+                </>
+              );
+              const cls = "flex items-center gap-3 text-sm glass rounded-2xl px-4 py-3";
+              return href ? (
+                <a
+                  key={text}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className={`${cls} hover:ring-2 hover:ring-pink/40 transition-all`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={text} className={cls}>
+                  {content}
+                </div>
+              );
+            })}
           </Reveal>
 
           <Reveal delay={0.2}>
@@ -74,7 +110,7 @@ function Contact() {
                 <textarea
                   id="message" name="message" required rows={5}
                   value={form.message} onChange={handleChange}
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about your project or opportunity..."
                   className="mt-1 w-full glass rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-pink/50 transition-all resize-none"
                 />
               </div>
@@ -88,7 +124,7 @@ function Contact() {
               </motion.button>
               {sent && (
                 <p className="text-xs text-teal">
-                  ✓ Message queued — connect a backend to deliver it for real.
+                  ✓ Opening your mail app to send the message...
                 </p>
               )}
             </form>
