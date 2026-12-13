@@ -39,7 +39,7 @@ return (
     <span className="h-3 w-3 rounded-full bg-red-400/80" />
     <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
     <span className="h-3 w-3 rounded-full bg-green-400/80" />
-    <span className="ml-3 font-mono text-xs text-emerald-100/60">krishani</span>
+    <span className="ml-3 font-mono text-xs text-emerald-100/60">Krishani</span>
     </div>
 
     <pre className="p-5 font-mono text-sm leading-7 text-emerald-50 whitespace-pre-wrap break-words">
