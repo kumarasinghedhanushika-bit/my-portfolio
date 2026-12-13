@@ -218,8 +218,8 @@ function Hero() {
                 className="absolute bottom-0 left-1/2 -translate-x-1/2 h-72 w-72 rounded-full blur-[90px]"
                 style={{ background: "rgb(var(--primary) / 0.35)" }}
               />
-              <img
-                src="/preview.png"
+                <img
+                src="/mine.png"
                 alt="Krishani Kumarasinghe"
                 className="photo-fade relative w-full max-w-sm lg:max-w-none max-h-[560px] object-contain object-bottom"
               />
