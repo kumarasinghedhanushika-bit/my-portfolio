@@ -2,10 +2,21 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiSun, FiMoon } from "react-icons/fi";
 
+
+
 function ThemeToggle() {
-  const [theme, setTheme] = useState(
+ /*
+ defualt light theme 
+ const [theme, setTheme] = useState(
+  () => document.documentElement.getAttribute("data-theme") || "light"
+);
+*/
+
+ //defult dark theme
+const [theme, setTheme] = useState(
     () => document.documentElement.getAttribute("data-theme") || "dark"
   );
+
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
