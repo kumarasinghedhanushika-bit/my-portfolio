@@ -229,7 +229,7 @@ function Hero() {
                 style={{ background: "rgb(var(--primary) / 0.35)" }}
               />
                 <img
-                src="/mine.png"
+                src="/my.jpg"
                 alt="Krishani Kumarasinghe"
                 className="photo-fade relative w-full max-w-sm lg:max-w-none max-h-[560px] object-contain object-bottom"
               />

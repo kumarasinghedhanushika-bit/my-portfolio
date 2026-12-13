@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Reveal from "./Reveal.jsx";
+import CodeCard from "./CodeCard.jsx";
 
 const stats = [
   { value: "2", label: "Full-Stack Projects" },
@@ -19,25 +20,9 @@ function About() {
           </h2>
         </Reveal>
 
-        <div className="grid md:grid-cols-[0.85fr_1.15fr] gap-14 items-center">
+        <div className="grid md:grid-cols-[1.15fr_0.85fr] gap-14 items-center">
+          {/* Left side: text and stats */}
           <Reveal delay={0.1}>
-            <motion.div
-              whileHover={{ rotate: -2, scale: 1.02 }}
-              transition={{ duration: 0.4 }}
-              className="relative w-full max-w-sm mx-auto md:mx-0"
-            >
-              <div className="aspect-[4/5] rounded-[2rem] glass flex items-center justify-center overflow-hidden">
-              <img
-              src="/about.png"
-              alt="Krishani Kumarasinghe"
-              className="w-full h-full object-cover"
-            />
-              </div>
-              <div className="absolute -bottom-5 -right-5 h-24 w-24 rounded-full bg-gradient-to-br from-pink to-gold opacity-90 blur-sm" />
-            </motion.div>
-          </Reveal>
-
-          <Reveal delay={0.2}>
             <p className="text-muted leading-relaxed text-lg">
               I'm Krishani — a motivated HNDIT student at{" "}
               <span className="text-text font-medium">SLIATE, Gampaha</span>{" "}
@@ -71,6 +56,11 @@ function About() {
                 </motion.div>
               ))}
             </div>
+          </Reveal>
+
+          {/* Right side: code card */}
+          <Reveal delay={0.2}>
+            <CodeCard />
           </Reveal>
         </div>
       </div>

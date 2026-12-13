@@ -7,7 +7,6 @@ const EMAIL = "kumarasinghedhanushika@gmail.com";
 
 const contactInfo = [
   { icon: FiMail, text: EMAIL, href: `mailto:${EMAIL}` },
-  { icon: FiPhone, text: "+94 74 289 2064", href: "tel:+94742892064" },
   { icon: FiMapPin, text: "Waskaduwa, Kalutara, Sri Lanka" },
   {
     icon: FiLinkedin,
