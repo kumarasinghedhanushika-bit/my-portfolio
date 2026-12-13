@@ -45,7 +45,7 @@ function Navbar() {
             <FiCode />
           </span>
           <span>
-            Krishani<span className="neon-text">Portfolio</span>
+            Krishani<span className="neon-text">Kumarasinghe</span>
           </span>
         </a>
 

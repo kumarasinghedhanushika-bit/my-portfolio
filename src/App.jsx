@@ -6,7 +6,6 @@ import Education from "./component/Education.jsx";
 import Projects from "./component/Projects.jsx";
 import Contact from "./component/Contact.jsx";
 import Footer from "./component/Footer.jsx";
-
 function App() {
   return (
     <div className="min-h-screen bg-bg text-text overflow-x-hidden">

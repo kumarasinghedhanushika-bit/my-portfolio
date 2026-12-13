@@ -72,12 +72,18 @@ function Footer() {
               <FiMail />
             </a>
             <a
-              href="#home"
-              aria-label="Back to top"
-              className="h-9 w-9 rounded-full border border-[#22d3ee]/40 flex items-center justify-center text-[#22d3ee] hover:bg-[#22d3ee]/10 transition-colors"
-            >
-              <FiArrowUp />
-            </a>
+            href="#home"
+            aria-label="Back to top"
+            className="h-9 w-9 rounded-full flex items-center justify-center transition-all hover:-translate-y-1"
+            style={{
+              color: "rgb(var(--primary))",
+              border: "1px solid rgb(var(--primary) / 0.5)",
+              background: "rgb(var(--primary) / 0.08)",
+              boxShadow: "0 0 14px rgb(var(--primary) / 0.35)",
+            }}
+          >
+            <FiArrowUp />
+          </a>
           </div>
         </div>
       </div>

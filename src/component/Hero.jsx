@@ -50,7 +50,7 @@ function useTypewriter(words, speed = 70, pause = 1400) {
   return text;
 }
 
-/* ---------- CSS-only laptop mockup ---------- */
+/* ---------- CSS-only laptop mockup (theme aware, green) ---------- */
 const codeLines = [
   [30, "secondary"], [55, "accent"], [42, "primary"], [66, "accent"],
   [38, "secondary"], [58, "primary"], [26, "accent"], [48, "secondary"],
@@ -64,14 +64,14 @@ function Laptop() {
       <div
         className="relative rounded-t-2xl p-2 pb-0"
         style={{
-          background: "#0a1520",
-          border: "1px solid rgb(var(--primary) / 0.4)",
-          boxShadow: "0 0 40px rgb(var(--primary) / 0.25)",
+          background: "#06241a",
+          border: "1px solid rgb(var(--primary) / 0.45)",
+          boxShadow: "0 0 40px rgb(var(--primary) / 0.28)",
         }}
       >
         <div
           className="relative rounded-t-lg overflow-hidden grid grid-cols-[1.1fr_0.9fr] gap-2 p-3 h-[170px] sm:h-[200px]"
-          style={{ background: "#050b14" }}
+          style={{ background: "#03140d" }}
         >
           {/* code bars */}
           <div className="space-y-2 pt-1">
@@ -82,7 +82,7 @@ function Laptop() {
                 style={{
                   width: `${w}%`,
                   marginLeft: i % 3 === 1 ? "12px" : 0,
-                  background: `rgb(var(--${c}) / 0.75)`,
+                  background: `rgb(var(--${c}) / 0.85)`,
                 }}
               />
             ))}
@@ -90,16 +90,26 @@ function Laptop() {
 
           {/* glowing hexagon */}
           <div className="flex items-center justify-center">
-            <svg viewBox="0 0 100 100" className="w-24 h-24 hex-spin" style={{ filter: "drop-shadow(0 0 8px rgb(34 211 238))" }}>
-              <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#22d3ee" strokeWidth="2" />
-              <polygon points="50,24 74,38 74,62 50,76 26,62 26,38" fill="none" stroke="#38bdf8" strokeWidth="1.5" />
-              <line x1="50" y1="6" x2="50" y2="94" stroke="#22d3ee" strokeWidth="0.8" opacity="0.6" />
-              <line x1="10" y1="28" x2="90" y2="72" stroke="#22d3ee" strokeWidth="0.8" opacity="0.6" />
-              <line x1="90" y1="28" x2="10" y2="72" stroke="#22d3ee" strokeWidth="0.8" opacity="0.6" />
+            <svg
+              viewBox="0 0 100 100"
+              className="w-24 h-24 hex-spin"
+              style={{ filter: "drop-shadow(0 0 8px rgb(var(--primary)))" }}
+            >
+              <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="rgb(var(--primary))" strokeWidth="2" />
+              <polygon points="50,24 74,38 74,62 50,76 26,62 26,38" fill="none" stroke="rgb(var(--secondary))" strokeWidth="1.5" />
+              <line x1="50" y1="6" x2="50" y2="94" stroke="rgb(var(--primary))" strokeWidth="0.8" opacity="0.6" />
+              <line x1="10" y1="28" x2="90" y2="72" stroke="rgb(var(--primary))" strokeWidth="0.8" opacity="0.6" />
+              <line x1="90" y1="28" x2="10" y2="72" stroke="rgb(var(--primary))" strokeWidth="0.8" opacity="0.6" />
             </svg>
           </div>
 
-          <div className="scanline absolute left-0 right-0 top-0 h-8 bg-gradient-to-b from-transparent via-cyan-400/10 to-transparent pointer-events-none" />
+          <div
+            className="scanline absolute left-0 right-0 top-0 h-8 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent, rgb(var(--primary) / 0.12), transparent)",
+            }}
+          />
         </div>
       </div>
 
@@ -107,8 +117,8 @@ function Laptop() {
       <div
         className="h-3 mx-[-6%] rounded-b-2xl"
         style={{
-          background: "linear-gradient(#1b2b3b, #0a1520)",
-          border: "1px solid rgb(var(--primary) / 0.3)",
+          background: "linear-gradient(#14382a, #06241a)",
+          border: "1px solid rgb(var(--primary) / 0.35)",
           boxShadow: "0 12px 40px rgb(var(--primary) / 0.45)",
         }}
       />

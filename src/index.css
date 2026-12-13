@@ -3,39 +3,39 @@
 @tailwind utilities;
 
 /* ================= THEME VARIABLES ================= */
+/* ============ LIGHT (default): fresh mint + deep green ============ */
 :root,
-[data-theme="dark"] {
-  --bg: 5 11 20;
-  --text: 230 250 255;
-  --muted: 148 170 185;
-  --primary: 34 211 238;
-  --secondary: 56 189 248;
-  --accent: 45 212 191;
-  --card-bg: rgba(34, 211, 238, 0.07);
-  --card-bg-2: rgba(8, 20, 32, 0.65);
-  --card-border: rgba(34, 211, 238, 0.25);
-  --card-glow: rgba(34, 211, 238, 0.08);
-  --grid-line: rgba(34, 211, 238, 0.05);
-  --btn-text: #04141c;
-  color-scheme: dark;
-}
-
 [data-theme="light"] {
-  --bg: 240 249 255;
-  --text: 8 28 45;
-  --muted: 71 95 115;
-  --primary: 8 145 178;
-  --secondary: 2 132 199;
-  --accent: 13 148 136;
+  --bg: 240 250 244;          /* soft mint white */
+  --text: 6 40 26;            /* deep forest */
+  --muted: 74 104 88;         /* sage grey-green */
+  --primary: 21 128 61;       /* emerald green  #15803d */
+  --secondary: 101 140 18;    /* olive lime     #658c12 */
+  --accent: 5 150 105;        /* teal green     #059669 */
   --card-bg: rgba(255, 255, 255, 0.85);
-  --card-bg-2: rgba(224, 242, 254, 0.75);
-  --card-border: rgba(8, 145, 178, 0.3);
-  --card-glow: rgba(8, 145, 178, 0.12);
-  --grid-line: rgba(8, 145, 178, 0.08);
+  --card-bg-2: rgba(220, 244, 228, 0.75);
+  --card-border: rgba(21, 128, 61, 0.28);
+  --card-glow: rgba(21, 128, 61, 0.10);
+  --grid-line: rgba(21, 128, 61, 0.08);
   --btn-text: #ffffff;
   color-scheme: light;
 }
 
+/* ============ DARK: deep forest + neon green + gold-lime ============ */
+[data-theme="dark"] {
+  --bg: 4 20 14;              /* #04140e deep forest */
+  --text: 236 253 243;        /* mint white */
+  --muted: 148 180 162;       /* sage */
+  --primary: 74 222 128;      /* bright green  #4ade80 */
+  --accent: 52 211 153;       /* emerald       #34d399 */
+  --card-bg: rgba(74, 222, 128, 0.07);
+  --card-bg-2: rgba(6, 38, 26, 0.70);
+  --card-border: rgba(74, 222, 128, 0.25);
+  --card-glow: rgba(74, 222, 128, 0.08);
+  --grid-line: rgba(74, 222, 128, 0.05);
+  --btn-text: #03140b;
+  color-scheme: dark;
+}
 /* ================= BASE ================= */
 html {
   scroll-behavior: smooth;
@@ -44,6 +44,11 @@ html {
 body {
   margin: 0;
   background-color: rgb(var(--bg));
+  background-image:
+    radial-gradient(circle at 15% 0%, rgb(var(--primary) / 0.14), transparent 45%),
+    radial-gradient(circle at 90% 30%, rgb(var(--secondary) / 0.10), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgb(var(--accent) / 0.12), transparent 45%);
+  background-attachment: fixed;
   color: rgb(var(--text));
   overflow-x: hidden;
   transition: background-color 0.4s, color 0.4s;
